@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Weather App</h1>
+      <p class="subtitle">Powered by Open-Meteo</p>
+    </header>
+
+    <form id="search-form" class="search-bar">
+      <input
+        type="text"
+        id="city-input"
+        placeholder="Search for a city..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <button id="geo-btn" class="geo-button" title="Use my location">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+      </svg>
+      Use My Location
+    </button>
+
+    <div id="error-msg" class="error hidden"></div>
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Fetching weather data...</span>
+    </div>
+
+    <main id="weather-content" class="hidden">
+      <section class="current-weather">
+        <div class="location-info">
+          <h2 id="location-name"></h2>
+          <p id="location-detail"></p>
+        </div>
+        <div class="current-main">
+          <div class="current-icon" id="current-icon"></div>
+          <div class="current-temp">
+            <span id="current-temperature"></span>
+            <span class="unit">&deg;C</span>
+          </div>
+        </div>
+        <p id="current-description" class="description"></p>
+        <div class="current-details">
+          <div class="detail-item">
+            <span class="detail-label">Humidity</span>
+            <span id="current-humidity" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Wind</span>
+            <span id="current-wind" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Pressure</span>
+            <span id="current-pressure" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Feels Like</span>
+            <span id="current-feels-like" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">UV Index</span>
+            <span id="current-uv" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Visibility</span>
+            <span id="current-visibility" class="detail-value"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="hourly-forecast">
+        <h3>24-Hour Forecast</h3>
+        <div id="hourly-container" class="hourly-scroll"></div>
+      </section>
+
+      <section class="daily-forecast">
+        <h3>7-Day Forecast</h3>
+        <div id="daily-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
